@@ -1,7 +1,6 @@
 import { ArrowRight, KeyRound, Plus } from "lucide-react";
-import { JOIN_URL, NEW_TAB, SIGN_UP_URL, footerLinks } from "../helpers/links";
-
-const YEAR = new Date().getFullYear();
+import { JOIN_URL, NEW_TAB, SIGN_UP_URL } from "../helpers/links";
+import Footer from "./Footer";
 
 // The closing call to action mirrors the app's onboarding welcome screen:
 // the same two choices, with the same wording.
@@ -43,20 +42,7 @@ export default function FinalCta() {
         </div>
       </div>
 
-      <footer className="footer">
-        <div>
-          <img src="/ourly-logo-dark-sidebar.png" alt="Ourly" width={404} height={120} />
-          <p>Same team, brighter tomorrows.</p>
-        </div>
-        <div className="footer-links">
-          {footerLinks.map((l) => (
-            <a key={l.label} href={l.href}>
-              {l.label}
-            </a>
-          ))}
-          <span>© {YEAR} Ourly</span>
-        </div>
-      </footer>
+      <Footer />
     </section>
   );
 }
