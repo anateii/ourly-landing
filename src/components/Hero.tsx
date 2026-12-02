@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, Check, Heart, Wallet } from "lucide-react";
-import { SIGN_UP_URL } from "../helpers/links";
+import { NEW_TAB, SIGN_UP_URL } from "../helpers/links";
 import AppPreview from "./AppPreview";
 import Marquee from "./Marquee";
 
@@ -37,7 +37,7 @@ export default function Hero() {
           planning your next chapter is something you do together.
         </p>
         <div className="hero-actions fade-up" style={delay(0.7)}>
-          <a className="btn-white" href={SIGN_UP_URL}>
+          <a className="btn-white" href={SIGN_UP_URL} {...NEW_TAB}>
             Start our space <ArrowRight className="arrow" aria-hidden="true" size={20} />
           </a>
           <a className="btn-outline" href="#features">

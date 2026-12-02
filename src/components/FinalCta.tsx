@@ -1,5 +1,5 @@
 import { ArrowRight, KeyRound, Plus } from "lucide-react";
-import { JOIN_URL, SIGN_UP_URL, footerLinks } from "../helpers/links";
+import { JOIN_URL, NEW_TAB, SIGN_UP_URL, footerLinks } from "../helpers/links";
 
 const YEAR = new Date().getFullYear();
 
@@ -20,7 +20,7 @@ export default function FinalCta() {
           Goals, tasks and your countdown all live in one space the two of you share.
         </p>
         <div className="choices">
-          <a className="choice" href={SIGN_UP_URL}>
+          <a className="choice" href={SIGN_UP_URL} {...NEW_TAB}>
             <span className="choice-icon choice-white" aria-hidden="true">
               <Plus size={22} strokeWidth={2.2} />
             </span>
@@ -30,7 +30,7 @@ export default function FinalCta() {
             </span>
             <ArrowRight className="arrow" aria-hidden="true" size={20} />
           </a>
-          <a className="choice" href={JOIN_URL}>
+          <a className="choice" href={JOIN_URL} {...NEW_TAB}>
             <span className="choice-icon tint-sage" aria-hidden="true">
               <KeyRound size={22} />
             </span>
