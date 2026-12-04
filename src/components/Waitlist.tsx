@@ -11,6 +11,13 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PARTNER_LINK = `${SITE_URL}/?ref=partner#waitlist`;
 const SHARE_TEXT = "I joined the Ourly waitlist for us. Join too, so we get our invite together:";
 
+// What each couple can pick when their free month ends.
+const AFTER_MONTH = [
+  { name: "Free plan", price: "€0", detail: "Keep the basics and everything you've added" },
+  { name: "Founding Couples", price: "€29.99 once", detail: "Lifetime Premium · first 100 couples only" },
+  { name: "Premium", price: "€4.99/month or €39.99/year", detail: "Everything, for both of you" },
+];
+
 // Someone who arrived through a partner's share link (?ref=partner).
 const cameFromPartner = () =>
   typeof window !== "undefined" && new URLSearchParams(window.location.search).get("ref") === "partner";
@@ -90,10 +97,10 @@ export default function Waitlist() {
         <article className="plan plan-plain">
           <div className="plan-top">
             <div className="plan-name-row">
-              <h3>Beta</h3>
+              <h3>Free month</h3>
               <span className="plan-badge plan-badge-now">
                 <span className="pricing-trial-dot" aria-hidden="true" />
-                Now
+                Every couple
               </span>
             </div>
             <p className="plan-price">
@@ -122,13 +129,13 @@ export default function Waitlist() {
               <h3>Founding Couples</h3>
               <span className="plan-badge">
                 <Sparkle aria-hidden="true" size={14} />
-                At launch · Only 100
+                At launch · Only 100 couples
               </span>
             </div>
             <p className="plan-price">
               <span>€29.99</span> once
             </p>
-            <p className="plan-note">Then €4.99/month or €39.99/year for everyone else</p>
+            <p className="plan-note">One payment for both of you, yours forever</p>
           </div>
           <ul className="plan-features">
             {[
@@ -143,6 +150,19 @@ export default function Waitlist() {
             ))}
           </ul>
         </article>
+      </div>
+
+      <div className="after-month reveal">
+        <h3>After your free month, you choose</h3>
+        <ul>
+          {AFTER_MONTH.map((o) => (
+            <li key={o.name}>
+              <strong>{o.name}</strong>
+              <span className="after-price">{o.price}</span>
+              <span>{o.detail}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="waitlist theme-dark">

@@ -1591,9 +1591,10 @@
 }
 .plan-name-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
 }
 .plan-name-row h3 {
   font-size: 20px;
@@ -2082,5 +2083,52 @@
   }
   .section {
     padding-top: 96px;
+  }
+}
+
+/* "After your free month" choices under the plan cards */
+.after-month {
+  width: 100%;
+  max-width: 1000px;
+  margin: 28px auto 0;
+  box-sizing: border-box;
+}
+.after-month h3 {
+  font-size: 17px;
+  text-align: center;
+  margin: 0 0 14px;
+}
+.after-month ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.after-month li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--muted);
+}
+.after-month li strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.after-month .after-price {
+  font-weight: 600;
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  .after-month ul {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    margin: 0 auto;
   }
 }
