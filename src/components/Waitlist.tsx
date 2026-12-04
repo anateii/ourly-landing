@@ -15,7 +15,11 @@ const SHARE_TEXT = "I joined the Ourly waitlist for us. Join too, so we get our 
 const AFTER_MONTH = [
   { name: "Free plan", price: "€0", detail: "Keep the basics and everything you've added" },
   { name: "Founding Couples", price: "€29.99 once", detail: "Lifetime Premium · first 100 couples only" },
-  { name: "Premium", price: "€4.99/month or €39.99/year", detail: "Everything, for both of you" },
+  {
+    name: "Premium",
+    price: "€4.99 a month or €39.99 a year",
+    detail: "Once the 100 Founding spots are gone · covers both of you",
+  },
 ];
 
 // Someone who arrived through a partner's share link (?ref=partner).

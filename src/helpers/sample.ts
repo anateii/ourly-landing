@@ -120,6 +120,6 @@ export const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "After launch, Premium is €4.99 a month or €39.99 a year, and one subscription covers both of you. The first 100 couples can get lifetime Founding Couples access with a single payment of €29.99, and beta couples get first access to those spots.",
+    a: "The first 100 couples can get lifetime Founding Couples access with a single payment of €29.99, and beta couples get first access to those spots. Once those spots are gone, Premium is €4.99 a month or €39.99 a year, and one subscription covers both of you.",
   },
 ];
