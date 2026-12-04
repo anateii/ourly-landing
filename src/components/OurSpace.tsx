@@ -69,8 +69,8 @@ export default function OurSpace() {
               <span className="serif grad-b">and celebrate the wins.</span>
             </h2>
             <p className="lead">
-              Four short questions, about 10 minutes, together. Pick a rhythm that suits you and
-              look back on how the weeks went.
+              Four short questions, about 10 minutes, together. Make it part of your weekly video
+              call, pick a rhythm that suits you, and look back on how the weeks went.
             </p>
             <div className="questions">
               {checkInSteps.map((s, i) => (

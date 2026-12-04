@@ -12,7 +12,7 @@ const steps = [
   },
   {
     title: "Invite your partner",
-    text: "Share your invite code. Your partner enters it and you're both in the same space.",
+    text: "Share your invite code. Your partner enters it from wherever they are, and you're both in the same space.",
     code: EXAMPLE_CODE,
   },
 ];

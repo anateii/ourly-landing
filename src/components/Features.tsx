@@ -15,7 +15,8 @@ export default function Features() {
       <div className="section-head reveal">
         <p className="kicker">What's inside</p>
         <h2 className="display">
-          Everything you plan together, <span className="serif accent">in one calm place.</span>
+          Everything that keeps you close,{" "}
+          <span className="serif accent">wherever you both are.</span>
         </h2>
       </div>
 

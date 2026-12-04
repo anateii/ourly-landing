@@ -15,8 +15,8 @@ export default function CalendarCard() {
         <h3>Calendar</h3>
         <p className="feature-tag serif amber">Plans for the two of us.</p>
         <p className="feature-text">
-          Events, task due dates and goal target dates share one view, so the next two weeks are
-          never a surprise.
+          Visits, video dates, task due dates and goal target dates share one view, so you both
+          know what the next two weeks hold.
         </p>
       </div>
 

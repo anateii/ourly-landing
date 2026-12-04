@@ -14,7 +14,7 @@ export default function PhoneCard() {
     <article className="card feature feature-small">
       <h3>At home on your phone</h3>
       <p className="feature-text">
-        On small screens the menu becomes a bottom bar, so everything stays a thumb away.
+        On small screens the menu becomes a bottom bar, so your shared space travels with you.
       </p>
       <div className="mock tabbar" aria-hidden="true">
         {tabs.map(({ label, icon: Icon }, i) => (

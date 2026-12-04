@@ -12,8 +12,8 @@ export default function GoalsCard() {
         <h3>Our Goals</h3>
         <p className="feature-tag serif accent">Big plans, small steps.</p>
         <p className="feature-text">
-          Turn a trip, a move or a savings target into steps, pick who's leading, and feature one
-          on Home with a countdown.
+          Turn the next visit, a move to the same city or a savings target into steps, pick who's
+          leading, and put a countdown to it on Home.
         </p>
       </div>
 

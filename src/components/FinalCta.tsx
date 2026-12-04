@@ -1,10 +1,10 @@
 import { ArrowRight, KeyRound, Plus } from "lucide-react";
-import { JOIN_URL, NEW_TAB, SIGN_UP_URL, footerLinks } from "../helpers/links";
+import { APP_URL, NEW_TAB, footerLinks } from "../helpers/links";
 
 const YEAR = new Date().getFullYear();
 
-// The closing call to action mirrors the app's onboarding welcome screen:
-// the same two choices, with the same wording.
+// The closing call to action. During the beta it offers the same two choices
+// as the app's welcome screen, adapted: join the waitlist, or open Ourly with an invite.
 export default function FinalCta() {
   return (
     <section id="start" className="cta">
@@ -13,30 +13,31 @@ export default function FinalCta() {
 
       <div className="cta-inner reveal">
         <h2 className="cta-title">
-          Let's set up <span className="serif grad-a">your shared</span>{" "}
-          <span className="serif grad-b">space.</span>
+          Get closer, <span className="serif grad-a">wherever</span>{" "}
+          <span className="serif grad-b">you are.</span>
         </h2>
         <p className="lead">
-          Goals, tasks and your countdown all live in one space the two of you share.
+          Ourly is free while it's in beta. Join the waitlist and we'll send your invite as soon as
+          the next batch opens.
         </p>
         <div className="choices">
-          <a className="choice" href={SIGN_UP_URL} {...NEW_TAB}>
+          <a className="choice" href="#waitlist">
             <span className="choice-icon choice-white" aria-hidden="true">
               <Plus size={22} strokeWidth={2.2} />
             </span>
             <span className="choice-text">
-              <strong>Start our space</strong>
-              <span>I'm setting things up first</span>
+              <strong>Join the waitlist</strong>
+              <span>Get your beta invite</span>
             </span>
             <ArrowRight className="arrow" aria-hidden="true" size={20} />
           </a>
-          <a className="choice" href={JOIN_URL} {...NEW_TAB}>
+          <a className="choice" href={APP_URL} {...NEW_TAB}>
             <span className="choice-icon tint-sage" aria-hidden="true">
               <KeyRound size={22} />
             </span>
             <span className="choice-text">
-              <strong>Join with an invite code</strong>
-              <span>My partner already started one</span>
+              <strong>I have a beta invite</strong>
+              <span>Open Ourly</span>
             </span>
             <ArrowRight className="arrow" aria-hidden="true" size={20} />
           </a>
@@ -46,7 +47,7 @@ export default function FinalCta() {
       <footer className="footer">
         <div>
           <img src="/ourly-logo-dark-sidebar.png" alt="Ourly" width={404} height={120} />
-          <p>Same team, brighter tomorrows.</p>
+          <p>Miles apart, same team.</p>
         </div>
         <div className="footer-links">
           {footerLinks.map((l) => (

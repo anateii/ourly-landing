@@ -17,11 +17,35 @@ npm run lint
 
 ## Before launch
 
-- **Links:** `src/helpers/links.ts`. `APP_URL` (the "Start our space" and
-  "Join with an invite code" buttons) and the footer links are placeholders.
-- **Pricing:** the last FAQ answer in `src/helpers/sample.ts` is `[YOUR PRICING]`.
-- **Sample data:** the couple (Mia and Leo), the Lisbon trip and the euro
+- **Waitlist:** set `VITE_WAITLIST_ENDPOINT` in Vercel (Settings → Environment
+  Variables) to the URL that stores sign-ups. The form POSTs JSON:
+  `{ email, foundingInterest, consent, source }`, where `source` is
+  `"partner-invite"` for people who came through a partner's share link
+  (`?ref=partner`). Without it, the form says the waitlist isn't open yet.
+- **Go public:** the waitlist only works once the page is public. Delete
+  `middleware.ts` (the password gate) and the `noindex` meta tag in
+  `index.html` at the same time.
+- **Privacy policy:** required before collecting emails. Set `PRIVACY_URL` in
+  `src/helpers/links.ts`; the footer and the form's consent box link to it.
+- **Domain:** the canonical URL, Open Graph tags, `public/robots.txt`,
+  `public/sitemap.xml` and `SITE_URL` in `src/helpers/links.ts` all assume
+  `https://ourlyapp.com`. Change them together if the site lives elsewhere.
+- **At launch:** bring the plans back. The old pricing grid is
+  `src/components/Pricing.tsx` in git history (and its styles are still in
+  `App.css`).
+- **Sample data:** the couple (Mia and Leo), the Lisbon visit and the euro
   amounts in `src/helpers/sample.ts` are invented for the mocks.
+
+## SEO
+
+- `npm run build` pre-renders the page into `dist/index.html`
+  (`src/entry-server.tsx`, `scripts/prerender.mjs`), so search engines and
+  link previews see the full text without running JavaScript. The browser then
+  renders the app over it with `createRoot`, not hydration, because the
+  countdown and greeting depend on the visitor's clock.
+- The same step adds JSON-LD structured data (organisation, website, web app,
+  and the FAQ, built from `faqs` in `sample.ts`).
+- `public/og-image.png` (1200×630) is the link-preview image.
 
 ## Where things are
 
@@ -46,6 +70,7 @@ src/
     features/             one card each: Goals, Tasks, Calendar, Finances, ...
     OurSpace.tsx          check-in card (auto-plays) and a win to cheer
     HowItWorks.tsx        the three onboarding steps
+    Waitlist.tsx          beta teaser and waitlist (replaces the plans until launch)
     Faq.tsx
     FinalCta.tsx          closing call to action and footer
     Avatar.tsx

@@ -8,7 +8,7 @@ export const people: Record<Who, { name: string; initial: string }> = {
 
 // The featured goal in the mocks.
 export const adventure = {
-  title: "Weekend in Lisbon",
+  title: "Together in Lisbon",
   targetDate: new Date(2027, 3, 2),
   targetLabel: "Fri 2 Apr 2027",
   progress: 60,
@@ -23,9 +23,9 @@ export interface SampleTask {
 }
 export const sampleTasks: SampleTask[] = [
   { id: "t1", title: "Book the flights", meta: "Today · Lisbon", who: "owner", done: false },
-  { id: "t2", title: "Renew passports", meta: "Today", who: "partner", done: false },
+  { id: "t2", title: "Plan Friday's video date", meta: "Today", who: "partner", done: false },
   { id: "t3", title: "Pick a hotel in Alfama", meta: "Today · Lisbon", who: "partner", done: true },
-  { id: "t4", title: "Set the monthly budget", meta: "Tomorrow", who: "owner", done: false },
+  { id: "t4", title: "Send the care package", meta: "Tomorrow", who: "owner", done: false },
 ];
 
 // Days from today -> what's on (drives the dots in the two-week strip).
@@ -40,9 +40,9 @@ export const agenda: Record<number, AgendaKind[]> = {
 };
 
 export const budget = [
-  { label: "Groceries", spent: 310, planned: 400, color: "var(--viz-3)" },
-  { label: "Eating out", spent: 95, planned: 180, color: "var(--viz-2)" },
-  { label: "Vacations · Lisbon fund", spent: 900, planned: 1500, color: "var(--viz-1)" },
+  { label: "Flights", spent: 310, planned: 400, color: "var(--viz-3)" },
+  { label: "Date nights", spent: 95, planned: 180, color: "var(--viz-2)" },
+  { label: "Visit fund · Lisbon", spent: 900, planned: 1500, color: "var(--viz-1)" },
 ];
 
 // The four check-in questions and hints are the app's own (SpaceDialogs.tsx);
@@ -59,36 +59,40 @@ export const checkInSteps = [
   {
     q: "What went well?",
     hint: "Something you're glad about, big or small.",
-    answers: { owner: "We finally booked the flights.", partner: "Cooking together on Sunday." },
+    answers: { owner: "We finally booked the flights.", partner: "Cooking the same recipe on our Sunday call." },
   },
   {
     q: "What was hard?",
     hint: "Say it kindly. You're on the same team.",
     answers: {
-      owner: "Too many late evenings at work.",
-      partner: "We barely saw each other midweek.",
+      owner: "Missing you more than usual this week.",
+      partner: "Our calls kept getting cut short.",
     },
   },
   {
     q: "What's one thing for next week?",
     hint: "Something you'll do together.",
-    answers: { owner: "A phone-free dinner on Wednesday.", partner: "Plan day one in Lisbon." },
+    answers: { owner: "A movie night over video on Wednesday.", partner: "Plan day one in Lisbon." },
   },
 ] as const;
 
 export const marqueeItems = [
-  "A weekend in Lisbon",
-  "Moving in together",
-  "The rainy-day fund",
-  "Date night",
+  "The next visit",
+  "Closing the distance",
+  "The flight fund",
+  "Video date night",
   "Sunday check-ins",
-  "The first flat",
+  "One day, the same city",
 ];
 
 export const faqs = [
   {
+    q: "Is Ourly made for long-distance couples?",
+    a: "Yes. Ourly gives the two of you one shared space you can both open from anywhere: a calendar for visits and calls, a countdown to the next time you're together, goals and tasks you plan as a team, and short weekly check-ins that work well on a video call.",
+  },
+  {
     q: "How does my partner join?",
-    a: "When you start a space, Ourly creates an invite code you can copy or share. Your partner signs in, chooses “Join with an invite code” and types it in. Codes expire, and each one works once.",
+    a: "When you start a space, Ourly creates an invite code you can copy or share. Your partner signs in, chooses “Join with an invite code” and types it in, wherever they are. Codes expire, and each one works once.",
   },
   {
     q: "Is Ourly only for two people?",
@@ -96,14 +100,14 @@ export const faqs = [
   },
   {
     q: "What happens in a check-in?",
-    a: "You each answer four short questions: how the week felt, what went well, what was hard, and one thing for next week. It takes about 10 minutes, and past check-ins stay in Our Space so you can look back.",
+    a: "You each answer four short questions: how the week felt, what went well, what was hard, and one thing for next week. It takes about 10 minutes, so it fits into a video call, and past check-ins stay in Our Space so you can look back.",
   },
   {
-    q: "How do shared expenses work?",
-    a: "Log what you paid and choose how to split it. Ourly keeps a running balance between you, and settling up brings it back to all square.",
+    q: "Can we save up for visits together?",
+    a: "Yes. Set a monthly budget, log shared costs like flights, choose how to split them, and grow a savings fund for your next visit. Ourly keeps a running balance between you, and settling up brings it back to all square.",
   },
   {
     q: "How much does it cost?",
-    a: "[YOUR PRICING]",
+    a: "Ourly is free while it's in beta. At launch, one subscription will cover both of you, and the first 100 couples can get lifetime Founding Couples access with a single payment of €49.99. Joining the waitlist gives you 48 hours of early access to those spots.",
   },
 ];

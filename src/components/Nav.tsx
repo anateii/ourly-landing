@@ -1,11 +1,10 @@
 import { ArrowRight } from "lucide-react";
-import { NEW_TAB, SIGN_UP_URL } from "../helpers/links";
 
 const links = [
   { label: "Features", href: "#features" },
   { label: "Check-ins", href: "#space" },
   { label: "How it works", href: "#how" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Early access", href: "#waitlist" },
   { label: "Questions", href: "#faq" },
 ];
 
@@ -24,8 +23,8 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <a className="btn-white btn-sm" href={SIGN_UP_URL} {...NEW_TAB}>
-          Start our space <ArrowRight className="arrow" aria-hidden="true" size={16} />
+        <a className="btn-white btn-sm" href="#waitlist">
+          Join the waitlist <ArrowRight className="arrow" aria-hidden="true" size={16} />
         </a>
       </div>
     </header>

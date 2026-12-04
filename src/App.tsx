@@ -3,7 +3,7 @@ import Hero from "./components/Hero";
 import Features from "./components/Features";
 import OurSpace from "./components/OurSpace";
 import HowItWorks from "./components/HowItWorks";
-import Pricing from "./components/Pricing";
+import Waitlist from "./components/Waitlist";
 import Faq from "./components/Faq";
 import FinalCta from "./components/FinalCta";
 
@@ -19,7 +19,7 @@ export default function App() {
           <Features />
           <OurSpace />
           <HowItWorks />
-          <Pricing />
+          <Waitlist />
           <Faq />
         </div>
         <FinalCta />

@@ -17,7 +17,7 @@ export default function FinancesCard() {
         <h3>Finances</h3>
         <p className="feature-tag serif teal">Saving and spending, together.</p>
         <p className="feature-text">
-          Set a monthly budget, log shared expenses, settle up, and watch your savings funds grow.
+          Split flight costs, set a monthly budget, settle up, and watch your visit fund grow.
         </p>
       </div>
 
