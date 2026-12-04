@@ -1,21 +1,22 @@
 import GoalsCard from "./features/GoalsCard";
+import CountdownCard from "./features/CountdownCard";
 import TasksCard from "./features/TasksCard";
 import CalendarCard from "./features/CalendarCard";
 import FinancesCard from "./features/FinancesCard";
-import ActivityCard from "./features/ActivityCard";
-import PhoneCard from "./features/PhoneCard";
-import ThemeCard from "./features/ThemeCard";
+import MemoriesCard from "./features/MemoriesCard";
+import NotesCard from "./features/NotesCard";
 
-// The bento grid. Each cell is a `.reveal` wrapper (rises in on scroll) around a
-// `.card` (lifts on hover): two elements, because a scroll-driven animation on
-// transform would otherwise override the hover transform.
+// The bento grid. Each card leads with what it does for the two of you (the
+// h3), then says how. Each cell is a `.reveal` wrapper (rises in on scroll)
+// around a `.card` (lifts on hover): two elements, because a scroll-driven
+// animation on transform would otherwise override the hover transform.
 export default function Features() {
   return (
-    <section id="features" className="section">
+    <section id="features" className="section" aria-labelledby="features-title">
       <div className="section-head reveal">
-        <p className="kicker">What's inside</p>
-        <h2 className="display">
-          Everything you plan together, <span className="serif accent">in one calm place.</span>
+        <p className="kicker">Features</p>
+        <h2 className="display" id="features-title">
+          Everything that keeps you close, <span className="serif accent">wherever you both are.</span>
         </h2>
       </div>
 
@@ -24,7 +25,7 @@ export default function Features() {
           <GoalsCard />
         </div>
         <div className="reveal span-2">
-          <TasksCard />
+          <CountdownCard />
         </div>
         <div className="reveal span-3">
           <CalendarCard />
@@ -33,13 +34,13 @@ export default function Features() {
           <FinancesCard />
         </div>
         <div className="reveal span-2">
-          <ActivityCard />
+          <TasksCard />
         </div>
         <div className="reveal span-2">
-          <PhoneCard />
+          <MemoriesCard />
         </div>
         <div className="reveal span-2">
-          <ThemeCard />
+          <NotesCard />
         </div>
       </div>
     </section>

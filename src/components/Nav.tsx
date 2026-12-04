@@ -1,11 +1,11 @@
-import { ArrowRight } from "lucide-react";
-import { NEW_TAB, SIGN_UP_URL } from "../helpers/links";
+import { DEMO_ID } from "../helpers/links";
+import JoinLink from "./JoinLink";
 
 const links = [
+  { label: "How it works", href: `#${DEMO_ID}` },
   { label: "Features", href: "#features" },
   { label: "Check-ins", href: "#space" },
-  { label: "How it works", href: "#how" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Founding offer", href: "#founding" },
   { label: "Questions", href: "#faq" },
 ];
 
@@ -14,8 +14,8 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="nav-pill">
-        <a className="nav-brand" href="#top">
-          <img src="/ourly-logo-dark-sidebar.png" alt="Ourly" width={404} height={120} />
+        <a className="nav-brand" href="#top" aria-label="Ourly, back to the top">
+          <img src="/ourly-logo-dark.webp" alt="" width={240} height={71} />
         </a>
         <nav className="nav-links" aria-label="Main">
           {links.map((l) => (
@@ -24,9 +24,9 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <a className="btn-white btn-sm" href={SIGN_UP_URL} {...NEW_TAB}>
-          Start our space <ArrowRight className="arrow" aria-hidden="true" size={16} />
-        </a>
+        <JoinLink location="nav" className="btn-white btn-sm">
+          Join the waitlist
+        </JoinLink>
       </div>
     </header>
   );

@@ -2,23 +2,88 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#13121d">
-    <!-- TODO: remove at launch so search engines can index the site -->
-    <meta name="robots" content="noindex, nofollow">
+    <title>Ourly – The Planning App for Long-Distance Couples</title>
     <meta
       name="description"
-      content="Ourly is a shared space for the two of you: goals, tasks, calendar, finances and check-ins in one place."
+      content="Plan reunions, share calendars, track savings and build your future together. Join Ourly's first 100 founding couples and get your first month free."
     >
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+    <link rel="canonical" href="https://ourlyapp.com/">
+    <meta name="theme-color" content="#13121d">
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ourly">
+    <meta property="og:url" content="https://ourlyapp.com/">
+    <meta property="og:title" content="Ourly – The Planning App for Long-Distance Couples">
+    <meta
+      property="og:description"
+      content="Miles apart, same team. Plan reunions, save together and build your future in one shared space. Join the first 100 founding couples."
     >
-    <title>Ourly · Same team, brighter tomorrows</title>
+    <meta property="og:image" content="https://ourlyapp.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ourly: Miles apart, same team. The shared planning app for long-distance couples.">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ourly – The Planning App for Long-Distance Couples">
+    <meta
+      name="twitter:description"
+      content="Plan reunions, save together and build your future in one shared space. Join the first 100 founding couples."
+    >
+    <meta name="twitter:image" content="https://ourlyapp.com/og-image.png">
+    <meta name="twitter:image:alt" content="Ourly: Miles apart, same team. The shared planning app for long-distance couples.">
+
+    <!-- Structured data: only what the page shows. No Offer yet: nothing can be
+         bought until the beta opens. Add one when lifetime access goes on sale. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://ourlyapp.com/#organization",
+            "name": "Ourly",
+            "url": "https://ourlyapp.com/",
+            "logo": "https://ourlyapp.com/apple-touch-icon.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://ourlyapp.com/#website",
+            "name": "Ourly",
+            "url": "https://ourlyapp.com/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://ourlyapp.com/#organization" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://ourlyapp.com/#app",
+            "name": "Ourly",
+            "url": "https://ourlyapp.com/",
+            "description": "A shared planning app for long-distance couples: reunion countdowns, shared goals, tasks, a shared calendar, savings and relationship check-ins in one private space.",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web browser (desktop)",
+            "browserRequirements": "Requires a desktop or laptop browser with JavaScript.",
+            "featureList": [
+              "Reunion countdowns",
+              "Shared goals and milestones",
+              "Shared tasks",
+              "Shared calendar",
+              "Shared expenses, budgets and savings funds",
+              "Weekly relationship check-ins",
+              "Photos, journal entries and notes on goals",
+              "Partner invitations"
+            ],
+            "audience": { "@type": "Audience", "audienceType": "Couples in long-distance relationships" },
+            "publisher": { "@id": "https://ourlyapp.com/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

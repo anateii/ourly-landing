@@ -1,29 +1,32 @@
+import JoinLink from "./JoinLink";
+
 const EXAMPLE_CODE = "LISB0N27"; // invite codes are 8 letters/digits
 
-// The app's three onboarding steps.
+// The app's onboarding, in three steps: name the space and pick a check-in
+// rhythm (Onboarding.tsx steps 1-2), invite your partner (step 3), then use it.
 const steps = [
   {
-    title: "Name your space",
-    text: "One of you starts the space and gives it a name. It's where your goals, tasks and countdown will live.",
+    title: "Create your shared space",
+    text: "Give your relationship its own little corner of the internet. Name it and choose how often you'd like to check in.",
   },
   {
-    title: "Pick your check-in rhythm",
-    text: "Choose how often you check in and on which day. Ourly shows when the first one lands.",
-  },
-  {
-    title: "Invite your partner",
-    text: "Share your invite code. Your partner enters it and you're both in the same space.",
+    title: "Invite your person",
+    text: "Send your partner an invite code. They sign up, enter it, and you're both in the same space.",
     code: EXAMPLE_CODE,
+  },
+  {
+    title: "Start building together",
+    text: "Plan your next reunion, set shared goals and create a future you can both look forward to.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="section">
+    <section id="how" className="section" aria-labelledby="how-title">
       <div className="section-head reveal">
-        <p className="kicker">How it works</p>
-        <h2 className="display">
-          Set up your shared space <span className="serif accent">in three steps.</span>
+        <p className="kicker">Getting started</p>
+        <h2 className="display" id="how-title">
+          Two people. One space. <span className="serif accent">Three simple steps.</span>
         </h2>
       </div>
 
@@ -40,7 +43,7 @@ export default function HowItWorks() {
               <h3>{s.title}</h3>
               <p>{s.text}</p>
               {s.code && (
-                <p className="invite-code" aria-label={`Example invite code: ${s.code}`}>
+                <p className="invite-code" role="img" aria-label={`Example invite code: ${s.code}`}>
                   {[...s.code].map((ch, n) => (
                     <span key={n} aria-hidden="true">
                       {ch}
@@ -52,6 +55,12 @@ export default function HowItWorks() {
           </li>
         ))}
       </ol>
+
+      <div className="section-cta reveal">
+        <JoinLink location="how_it_works" className="btn-dark">
+          Join the founding couples
+        </JoinLink>
+      </div>
     </section>
   );
 }
