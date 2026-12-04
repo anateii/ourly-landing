@@ -17,8 +17,8 @@ export default function FinalCta() {
           <span className="serif grad-b">you are.</span>
         </h2>
         <p className="lead">
-          Ourly is free while it's in beta. Join the waitlist and we'll send your invite as soon as
-          the next batch opens.
+          Your first month is free, for both of you. Join the waitlist and we'll send your invite
+          as soon as the next batch opens.
         </p>
         <div className="choices">
           <a className="choice" href="#waitlist">

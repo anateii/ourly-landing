@@ -38,7 +38,7 @@ export function structuredData() {
         operatingSystem: "Web",
         description:
           "The shared space for long-distance couples: a calendar for visits and video dates, a countdown to your next visit, shared goals and costs, and weekly check-ins.",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "Free during the beta" },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", description: "First month free during the beta" },
         publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {

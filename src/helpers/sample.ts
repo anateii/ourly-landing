@@ -107,7 +107,19 @@ export const faqs = [
     a: "Yes. Set a monthly budget, log shared costs like flights, choose how to split them, and grow a savings fund for your next visit. Ourly keeps a running balance between you, and settling up brings it back to all square.",
   },
   {
+    q: "How long is the beta free?",
+    a: "One month, starting the day your partner joins your space. Everything in Ourly is included for both of you, and no card is needed.",
+  },
+  {
+    q: "Will I be charged after the free month?",
+    a: "No. We never ask for a card during the beta, so nothing renews automatically. We'll email you a few days before your month ends to explain your options.",
+  },
+  {
+    q: "What happens to our data afterwards?",
+    a: "It all stays. Your account moves to the free plan, and anything that becomes a Premium feature stays visible, read-only.",
+  },
+  {
     q: "How much does it cost?",
-    a: "Ourly is free while it's in beta. At launch, one subscription will cover both of you, and the first 100 couples can get lifetime Founding Couples access with a single payment of €49.99. Joining the waitlist gives you 48 hours of early access to those spots.",
+    a: "After launch, Premium is €4.99 a month or €39.99 a year, and one subscription covers both of you. The first 100 couples can get lifetime Founding Couples access with a single payment of €29.99, and beta couples get first access to those spots.",
   },
 ];

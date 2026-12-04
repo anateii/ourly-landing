@@ -79,7 +79,7 @@ export default function Waitlist() {
       <div className="section-head pricing-head reveal">
         <p className="kicker">Early access</p>
         <h2 className="display">
-          Free while in beta. <span className="serif grad-light">Founding spots at launch.</span>
+          Your first month is free. <span className="serif grad-light">Founding spots at launch.</span>
         </h2>
         <p className="lead">
           Join the waitlist, bring your partner, and help shape Ourly before it launches.
@@ -97,9 +97,9 @@ export default function Waitlist() {
               </span>
             </div>
             <p className="plan-price">
-              <span>Free</span> while we're in beta
+              <span>Free</span> for your first month
             </p>
-            <p className="plan-note">Invites go out in small batches</p>
+            <p className="plan-note">Starts when your partner joins · No card needed</p>
           </div>
           <ul className="plan-features">
             {[
@@ -126,14 +126,14 @@ export default function Waitlist() {
               </span>
             </div>
             <p className="plan-price">
-              <span>€49.99</span> once
+              <span>€29.99</span> once
             </p>
-            <p className="plan-note">One payment, no subscription</p>
+            <p className="plan-note">Then €4.99/month or €39.99/year for everyone else</p>
           </div>
           <ul className="plan-features">
             {[
-              "Lifetime access to core features",
-              "Waitlist gets 48 hours early access",
+              "Lifetime Premium for both of you",
+              "Beta couples get first access",
               "Nothing to pay today",
             ].map((f) => (
               <li key={f}>
@@ -212,7 +212,7 @@ export default function Waitlist() {
                 checked={founding}
                 onChange={(e) => setFounding(e.target.checked)}
               />
-              I'd like a Founding Couples spot at €49.99 when it opens (optional)
+              I'd like a Founding Couples spot at €29.99 when it opens (optional)
             </label>
             <label className="waitlist-check">
               <input
@@ -236,8 +236,9 @@ export default function Waitlist() {
       </div>
 
       <p className="pricing-fine">
-        No payment is taken during the beta. Founding Couples spots open at launch and are subject
-        to storage limits and terms.
+        No card is needed for the beta and nothing renews automatically. After your free month you
+        move to the free plan and keep everything you've added. Founding Couples spots open at
+        launch and are subject to terms.
       </p>
     </section>
   );
