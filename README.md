@@ -10,46 +10,83 @@ framework and no animation library: the motion is native CSS.
 
 ```sh
 npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-check, then build to dist/
+npm run dev       # http://localhost:5173 (no /api: the form shows its error state)
+npm run build     # type-check, offer check, build, prerender to dist/
 npm run lint
+npm test          # the waitlist API, with the database mocked
 ```
 
-## Before launch
+`npm run build` prerenders the page (`src/entry-server.tsx`, `scripts/prerender.mjs`),
+so the full content is in the HTML; the browser then hydrates it. Anything that
+depends on the clock renders a fixed reference time first (`helpers/time.ts`),
+so server and browser HTML match. `scripts/check-offer.mjs` fails the build if
+an old price or an inconsistent offer appears anywhere.
 
-- **Links:** `src/helpers/links.ts`. `APP_URL` (the "Start our space" and
-  "Join with an invite code" buttons) and the footer links are placeholders.
-- **Pricing:** the last FAQ answer in `src/helpers/sample.ts` is `[YOUR PRICING]`.
-- **Sample data:** the couple (Mia and Leo), the Lisbon trip and the euro
-  amounts in `src/helpers/sample.ts` are invented for the mocks.
+## Before going public
+
+1. **Database:** run `db/waitlist.sql` once against your Neon database and set
+   `DATABASE_URL` in Vercel → Settings → Environment Variables. Without it the
+   form shows an error (503), never a false "You're on the list".
+2. **Privacy notice:** fill in every `[BRACKETED]` item in `public/privacy.html`,
+   then remove its `noindex` and add `/privacy` to `public/sitemap.xml`.
+3. **Analytics:** turn on Web Analytics in the Vercel project. Funnel events
+   (`helpers/analytics.ts`) need a plan with custom events; page views work on any plan.
+4. **Password gate:** delete `middleware.ts` when the page should be public.
+5. **Domains:** add both `ourlyapp.com` and `www.ourlyapp.com` to the project;
+   `vercel.json` redirects www to the apex.
+6. **Founder:** set `FOUNDER_NAME` / `FOUNDER_PHOTO` in `components/Founder.tsx`.
+
+## The offer
+
+`src/helpers/offer.ts` is the single source: 100 founding couples, first month
+free, then €30 once for lifetime access (both partners, every feature);
+afterwards €5/month or €39/year per couple. Joining the waitlist reserves
+nothing: invitations follow sign-up order (the table's `id`), and the offer goes
+to the first 100 couples who accept and start their space.
 
 ## Where things are
 
-Follows the app's conventions: `helpers/` is plain TypeScript and never
-renders, `components/` renders, one area's components share a subfolder.
-
 ```
+api/waitlist.ts           POST /api/waitlist (Vercel function, Neon)
+db/waitlist.sql           the waitlist table
 src/
-  App.tsx                 page layout: dark hero, light sheet, dark close
-  index.css               tokens (light + dark, from the app) and base rules
-  App.css                 everything else, in page order
+  App.tsx                 page order: hero, problem, demo, features, check-ins,
+                          how it works, founding offer, founder, FAQ, closing form
+  entry-server.tsx        build-time render for the prerender
   helpers/
-    links.ts              button and footer URLs
-    sample.ts             mock data and copy that is data (FAQ, check-in steps)
-    time.ts               useNow, countdown, greeting, upcoming days
+    offer.ts              prices and offer copy (single source)
+    faq.ts                FAQ answers, checked against the app
+    waitlist.ts           form submit + shared "joined" state
+    analytics.ts          funnel events, no personal data
+    email.ts              validation shared by form and API
+    links.ts, sample.ts, time.ts
   components/
-    Nav.tsx               floating glass nav
-    Hero.tsx              headline, call to action, floating chips
-    AppPreview.tsx        the Home overview recreated in the dark theme
-    Marquee.tsx
-    Features.tsx          bento grid
-    features/             one card each: Goals, Tasks, Calendar, Finances, ...
-    OurSpace.tsx          check-in card (auto-plays) and a win to cheer
-    HowItWorks.tsx        the three onboarding steps
-    Faq.tsx
-    FinalCta.tsx          closing call to action and footer
-    Avatar.tsx
+    WaitlistForm.tsx      email form: loading, error, success, share with partner
+    JoinLink.tsx          in-page CTAs that jump to the closing form
+    StickyCta.tsx         phones only, between the two forms
+    Hero, Problem, Demo, Features (+ features/), OurSpace, HowItWorks,
+    Pricing (founding offer), Founder, Faq, FinalCta, Nav, AppPreview, Marquee
 ```
+
+## Content plan (not built yet)
+
+Add articles only when each one is genuinely useful; no empty or thin pages.
+Suggested structure: `/guides/<slug>` pages, each linking back to the matching
+section of the home page and to the waitlist, and the home page linking to
+them from a small "Guides" row above the FAQ once three or more exist.
+
+- Planning: how to plan your next long-distance reunion (→ countdowns, goals);
+  how to close the distance in a relationship (→ shared goals); how to create a
+  shared future plan as a couple.
+- Money: how to save money as a long-distance couple (→ Finances).
+- Time: organizing a shared calendar across time zones (→ Calendar); virtual
+  date ideas for long-distance couples.
+- Connection: weekly check-in questions for long-distance couples (→ check-ins);
+  how to stay connected; long-distance relationship goals to set together.
+- Comparison: best apps for long-distance couples (honest, includes others).
+
+Each needs its own title, description, canonical URL and a sitemap entry, and
+the prerender script would need to render one HTML file per route.
 
 ## Theming
 
@@ -72,6 +109,9 @@ the "Light and dark" card's switch all work.
   override the card's hover transform.
 - **Reduce motion:** `prefers-reduced-motion` turns off every animation and
   transition (`index.css`), and the check-in card stops auto-playing.
+- **Screenshots:** full-page screenshots show blank sections because `.reveal`
+  hides anything outside the viewport; inject
+  `.reveal,.tilt,.grow{animation:none!important}` when capturing.
 
 ## Moving it into the app repo
 

@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { CalendarDays } from "lucide-react";
 import { agenda } from "../../helpers/sample";
-import { upcomingDays } from "../../helpers/time";
+import { upcomingDays, useLoadedAt } from "../../helpers/time";
 
 export default function CalendarCard() {
-  const [days] = useState(() => upcomingDays(14));
+  const days = upcomingDays(14, useLoadedAt());
 
   return (
     <article className="card feature">
@@ -12,11 +11,11 @@ export default function CalendarCard() {
         <span className="feature-icon tint-amber" aria-hidden="true">
           <CalendarDays size={20} />
         </span>
-        <h3>Calendar</h3>
-        <p className="feature-tag serif amber">Plans for the two of us.</p>
+        <p className="feature-name amber">Calendar</p>
+        <h3>Make time for each other.</h3>
         <p className="feature-text">
-          Events, task due dates and goal target dates share one view, so the next two weeks are
-          never a surprise.
+          Keep visits, video dates, important days, task due dates and goal deadlines together in
+          one shared calendar.
         </p>
       </div>
 

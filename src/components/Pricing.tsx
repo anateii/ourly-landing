@@ -1,122 +1,128 @@
-import { ArrowRight, Check, Sparkle } from "lucide-react";
-import { NEW_TAB, SIGN_UP_URL } from "../helpers/links";
+import { Check, Sparkle } from "lucide-react";
+import {
+  FOUNDING_PRICE,
+  FOUNDING_SPOTS,
+  MONTHLY_PRICE,
+  YEARLY_PRICE,
+  euros,
+  offer,
+} from "../helpers/offer";
+import JoinLink from "./JoinLink";
 
-type Plan = {
-  name: string;
-  price: string;
-  unit: string;
-  note: string;
-  badge?: string;
-  features: string[];
-  cta: string;
-  variant: "plain" | "featured" | "founding";
-};
-
-const plans: Plan[] = [
-  {
-    name: "Monthly",
-    price: "€4.99",
-    unit: "/ month",
-    note: "Billed monthly",
-    features: [
-      "Both partners included",
-      "Shared calendar",
-      "Tasks and goals",
-      "Shared memories",
-      "Cancel anytime",
-    ],
-    cta: "Start free trial",
-    variant: "plain",
-  },
-  {
-    name: "Yearly",
-    price: "€29.99",
-    unit: "/ year",
-    note: "About €2.50 a month",
-    badge: "Best value · Save 50%",
-    features: [
-      "Both partners included",
-      "Shared calendar",
-      "Tasks and goals",
-      "Shared memories",
-      "Cancel renewal anytime",
-    ],
-    cta: "Start free trial",
-    variant: "featured",
-  },
-  {
-    name: "Founding Couples",
-    price: "€49.99",
-    unit: "once",
-    note: "One payment, no subscription",
-    badge: "Only 100",
-    features: [
-      "Lifetime access to core features",
-      "Both partners included",
-      "Clearly defined storage limits",
-    ],
-    cta: "Claim a founding spot",
-    variant: "founding",
-  },
+const founding = [
+  "First month completely free",
+  `Then lifetime access for a one-time ${euros(FOUNDING_PRICE)}, if you choose to keep it`,
+  "Both partners included",
+  "Every feature included",
+  "No subscription, ever",
+  "Help shape Ourly with your feedback",
 ];
 
+const standard = ["Both partners included", "Every feature included"];
+
+// The founding offer: the page's main offer, so it gets the dark panel. No
+// countdown, no "spots left": the backend doesn't track them, so the page
+// doesn't claim them.
 export default function Pricing() {
   return (
-    <section id="pricing" className="section">
-      <div className="section-head pricing-head reveal">
-        <p className="kicker">Pricing</p>
-        <h2 className="display">
-          One product. One subscription. <span className="serif grad-light">Two people.</span>
-        </h2>
-        <p className="lead">Make space for everything that matters to you, together.</p>
-        <p className="pricing-trial">
-          <span className="pricing-trial-dot" aria-hidden="true" />
-          14 days free. No credit card required.
-        </p>
-      </div>
+    <section id="founding" className="section section-wide" aria-labelledby="founding-title">
+      <div className="reveal">
+        <div className="offer theme-dark">
+          <div className="orb orb-violet offer-orb-1" aria-hidden="true" />
+          <div className="orb orb-amber offer-orb-2" aria-hidden="true" />
 
-      <div className="plans">
-        {plans.map((p) => (
-          <article
-            key={p.name}
-            className={`plan plan-${p.variant}${p.variant === "featured" ? " theme-dark" : ""}`}
-          >
-            <div className="plan-top">
-              <div className="plan-name-row">
-                <h3>{p.name}</h3>
-                {p.badge && (
+          <div className="offer-head">
+            <p className="kicker">The founding offer</p>
+            <h2 className="display display-md" id="founding-title">
+              Every great love story has a beginning.{" "}
+              <span className="serif grad-b">Be part of ours.</span>
+            </h2>
+            <p className="lead">
+              We're inviting our first {FOUNDING_SPOTS} couples to help shape the future of Ourly.
+              Join us from the beginning and get an offer that won't be available after the
+              founding launch.
+            </p>
+          </div>
+
+          <div className="offer-plans">
+            <article className="plan plan-founding" aria-labelledby="plan-founding-name">
+              <div className="plan-top">
+                <div className="plan-name-row">
+                  <h3 id="plan-founding-name">Founding Couples</h3>
                   <span className="plan-badge">
-                    {p.variant === "founding" && <Sparkle aria-hidden="true" size={14} />}
-                    {p.badge}
+                    <Sparkle aria-hidden="true" size={14} />
+                    Limited to {FOUNDING_SPOTS} couples
                   </span>
-                )}
+                </div>
+                <p className="plan-price">
+                  <span>{euros(FOUNDING_PRICE)}</span> once, for both of you
+                </p>
+                <p className="plan-note">After your free first month. Lifetime access.</p>
               </div>
-              <p className="plan-price">
-                <span>{p.price}</span> {p.unit}
-              </p>
-              <p className="plan-note">{p.note}</p>
-            </div>
-            <ul className="plan-features">
-              {p.features.map((f) => (
-                <li key={f}>
-                  <Check aria-hidden="true" size={18} strokeWidth={2.5} />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <a className="plan-cta" href={SIGN_UP_URL} {...NEW_TAB}>
-              {p.cta}
-              {p.variant === "featured" && (
-                <ArrowRight className="arrow" aria-hidden="true" size={20} />
-              )}
-            </a>
-          </article>
-        ))}
-      </div>
+              <ul className="plan-features">
+                {founding.map((f) => (
+                  <li key={f}>
+                    <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <JoinLink location="founding_offer" className="plan-cta">
+                Join the founding couple waitlist
+              </JoinLink>
+            </article>
 
-      <p className="pricing-fine">
-        Founding Couples access covers core features and is subject to storage limits and terms.
-      </p>
+            <article className="plan plan-standard" aria-labelledby="plan-standard-name">
+              <div className="plan-top">
+                <div className="plan-name-row">
+                  <h3 id="plan-standard-name">Standard pricing</h3>
+                  <span className="plan-badge plan-badge-muted">After the founding offer</span>
+                </div>
+                <p className="plan-price">
+                  <span>{euros(MONTHLY_PRICE)}</span> a month per couple
+                </p>
+                <p className="plan-note">or {euros(YEARLY_PRICE)} a year per couple</p>
+              </div>
+              <ul className="plan-features">
+                {standard.map((f) => (
+                  <li key={f}>
+                    <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="offer-compare">
+                <p className="offer-compare-title serif">
+                  Less than one year of Ourly. Yours for a lifetime.
+                </p>
+                <div className="offer-bars" aria-hidden="true">
+                  <div>
+                    <span>Founding, lifetime</span>
+                    <div className="offer-bar">
+                      <i style={{ width: `${(FOUNDING_PRICE / YEARLY_PRICE) * 100}%` }} />
+                    </div>
+                    <b>{euros(FOUNDING_PRICE)}</b>
+                  </div>
+                  <div>
+                    <span>Standard, one year</span>
+                    <div className="offer-bar offer-bar-muted">
+                      <i style={{ width: "100%" }} />
+                    </div>
+                    <b>{euros(YEARLY_PRICE)}</b>
+                  </div>
+                </div>
+                <p className="sr-only">
+                  The founding lifetime price of {euros(FOUNDING_PRICE)} is less than one year of
+                  the standard yearly plan at {euros(YEARLY_PRICE)}.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <p className="offer-fine">{offer.selection}</p>
+        </div>
+      </div>
     </section>
   );
 }

@@ -14,14 +14,15 @@ export default function FinancesCard() {
         <span className="feature-icon tint-teal" aria-hidden="true">
           <Wallet size={20} />
         </span>
-        <h3>Finances</h3>
-        <p className="feature-tag serif teal">Saving and spending, together.</p>
+        <p className="feature-name teal">Finances</p>
+        <h3>Build your future, one saving at a time.</h3>
         <p className="feature-text">
-          Set a monthly budget, log shared expenses, settle up, and watch your savings funds grow.
+          Track shared expenses and settle up, plan a monthly budget, and save for your next
+          reunion and bigger goals together.
         </p>
       </div>
 
-      <div className="fin">
+      <div className="fin" aria-hidden="true">
         <div className="fin-top">
           <div className="mock fin-tile">
             <span>Saved Together</span>

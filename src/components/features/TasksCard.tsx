@@ -16,8 +16,12 @@ export default function TasksCard() {
         <span className="feature-icon tint-sage" aria-hidden="true">
           <SquareCheck size={20} />
         </span>
-        <h3>Tasks</h3>
-        <p className="feature-tag serif sage">The little things that move us forward.</p>
+        <p className="feature-name sage">Tasks</p>
+        <h3>Share the little things that make the big things happen.</h3>
+        <p className="feature-text">
+          Organize flights, bookings, documents and everyday jobs, and always know who's doing
+          what.
+        </p>
       </div>
 
       <div className="mock tasks">

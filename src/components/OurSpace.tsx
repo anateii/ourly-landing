@@ -56,21 +56,26 @@ export default function OurSpace() {
   const current = checkInSteps[step];
 
   return (
-    <section id="space" className="section section-wide">
+    <section id="space" className="section section-wide" aria-labelledby="space-title">
       <div className="reveal">
         <div className="space theme-dark">
           <div className="orb orb-violet space-orb-1" aria-hidden="true" />
           <div className="orb orb-rose space-orb-2" aria-hidden="true" />
 
           <div className="space-copy">
-            <p className="kicker">Our Space</p>
-            <h2 className="display display-md">
-              Check in together{" "}
-              <span className="serif grad-b">and celebrate the wins.</span>
+            <p className="kicker">Relationship check-ins</p>
+            <h2 className="display display-md" id="space-title">
+              Don't just plan together.{" "}
+              <span className="serif grad-b">Grow together.</span>
             </h2>
             <p className="lead">
-              Four short questions, about 10 minutes, together. Pick a rhythm that suits you and
-              look back on how the weeks went.
+              Life gets busy, especially when you're living in different places. Make space to talk
+              about how you're feeling, celebrate the little wins and stay connected to what
+              matters.
+            </p>
+            <p className="space-detail">
+              Four short questions you answer together, every week, every other week or once a
+              month. Past check-ins stay in your space, so you can look back on how far you've come.
             </p>
             <div className="questions">
               {checkInSteps.map((s, i) => (

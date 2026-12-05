@@ -1,14 +1,15 @@
-// Where the buttons go.
-export const APP_URL = "https://web.ourlyapp.com";
-export const SIGN_UP_URL = APP_URL; // "Start our space"
-export const JOIN_URL = APP_URL; // "Join with an invite code"
+// Where things live. The page's job is the waitlist, so nothing here links to
+// the app's sign-up until the beta opens.
+export const SITE_URL = "https://ourlyapp.com/";
+export const PRIVACY_URL = "/privacy";
 
-// Footer links: placeholders until the pages exist.
-export const footerLinks = [
-  { label: "[Privacy]", href: "#top" },
-  { label: "[Terms]", href: "#top" },
-  { label: "[Contact]", href: "#top" },
-] as const;
+// Section anchors, shared by the nav, the in-page buttons and the footer.
+export const JOIN_ID = "join"; // the closing waitlist form
+export const DEMO_ID = "how-ourly-works";
 
-// Spread onto links to the app so they open in a new tab
-export const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
+// What the "Send it to your partner" button shares.
+export const partnerShare = {
+  title: "Ourly",
+  text: "Found something for us: Ourly, a shared space to plan our life together while we're apart.",
+  url: SITE_URL,
+};
