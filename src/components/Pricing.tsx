@@ -18,11 +18,8 @@ const founding = [
   "Help shape Ourly with your feedback",
 ];
 
-const standard = ["Both partners included", "Every feature included"];
-
-// The founding offer: the page's main offer, so it gets the dark panel. No
-// countdown, no "spots left": the backend doesn't track them, so the page
-// doesn't claim them.
+// The founding offer as a ticket, next to standard pricing. No countdown, no
+// "spots left": the backend doesn't track them, so the page doesn't claim them.
 export default function Pricing() {
   return (
     <section id="founding" className="section section-wide" aria-labelledby="founding-title">
@@ -44,9 +41,9 @@ export default function Pricing() {
             </p>
           </div>
 
-          <div className="offer-plans">
-            <article className="plan plan-founding" aria-labelledby="plan-founding-name">
-              <div className="plan-top">
+          <div className="tickets">
+            <article className="ticket" aria-labelledby="plan-founding-name">
+              <div className="ticket-main">
                 <div className="plan-name-row">
                   <h3 id="plan-founding-name">Founding Couples</h3>
                   <span className="plan-badge">
@@ -58,18 +55,29 @@ export default function Pricing() {
                   <span>{euros(FOUNDING_PRICE)}</span> once, for both of you
                 </p>
                 <p className="plan-note">After your free first month. Lifetime access.</p>
+                <ul className="plan-features">
+                  {founding.map((f) => (
+                    <li key={f}>
+                      <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <JoinLink location="founding_offer" className="plan-cta">
+                  Join the founding couple waitlist
+                </JoinLink>
               </div>
-              <ul className="plan-features">
-                {founding.map((f) => (
-                  <li key={f}>
-                    <Check aria-hidden="true" size={18} strokeWidth={2.5} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <JoinLink location="founding_offer" className="plan-cta">
-                Join the founding couple waitlist
-              </JoinLink>
+              <div className="ticket-stub" aria-hidden="true">
+                <p>
+                  Class<b>Founding</b>
+                </p>
+                <p>
+                  Seats<b>{FOUNDING_SPOTS} couples</b>
+                </p>
+                <p>
+                  Valid<b>Lifetime</b>
+                </p>
+              </div>
             </article>
 
             <article className="plan plan-standard" aria-labelledby="plan-standard-name">
@@ -84,12 +92,14 @@ export default function Pricing() {
                 <p className="plan-note">or {euros(YEARLY_PRICE)} a year per couple</p>
               </div>
               <ul className="plan-features">
-                {standard.map((f) => (
-                  <li key={f}>
-                    <Check aria-hidden="true" size={18} strokeWidth={2.5} />
-                    {f}
-                  </li>
-                ))}
+                <li>
+                  <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                  Both partners included
+                </li>
+                <li>
+                  <Check aria-hidden="true" size={18} strokeWidth={2.5} />
+                  Every feature included
+                </li>
               </ul>
 
               <div className="offer-compare">
@@ -120,7 +130,9 @@ export default function Pricing() {
             </article>
           </div>
 
-          <p className="offer-fine">{offer.selection}</p>
+          <p className="offer-fine">
+            {offer.selection} See the <a href="/terms#beta">Terms</a> for the details.
+          </p>
         </div>
       </div>
     </section>

@@ -50,44 +50,20 @@ export const useLoadedAt = () =>
     () => null,
   );
 
-export const greeting = (now: number | null) => {
-  if (now === null) return "Hello";
-  const h = new Date(now).getHours();
-  if (h < 12) return "Good morning";
-  if (h < 18) return "Good afternoon";
-  return "Good evening";
-};
-
-// "118 days to go" + "and 11 h 10 min 05 s", like the app's Countdown (which
-// stops at minutes; the landing page adds seconds so it visibly ticks).
-// Before hydration: whole days from the reference moment, no clock.
-export const countdown = (target: Date, now: number | null) => {
-  const left = target.getTime() - (now ?? REFERENCE_NOW);
-  if (left <= 0) return { big: "It's here!", rest: "" };
-  const days = Math.floor(left / DAY);
-  if (now === null) return { big: `${days} ${days === 1 ? "day" : "days"} to go`, rest: "" };
-  const hours = Math.floor((left % DAY) / HOUR);
-  const minutes = Math.floor((left % HOUR) / MINUTE);
-  const seconds = Math.floor((left % MINUTE) / SECOND);
-  const clock = `${hours} h ${minutes} min ${String(seconds).padStart(2, "0")} s`;
-  return days > 0
-    ? { big: `${days} ${days === 1 ? "day" : "days"} to go`, rest: `and ${clock}` }
-    : { big: `${clock} to go`, rest: "" };
-};
-
 // Whole days until a date, for the small countdown cards (same rounding as countdown()).
 export const daysUntil = (target: Date, now: number | null) =>
   Math.max(0, Math.floor((target.getTime() - (now ?? REFERENCE_NOW)) / DAY));
 
-// The next `count` days starting today, for the "Next two weeks" strip. Before
-// hydration, the reference day in UTC so server and browser agree.
-export const upcomingDays = (count: number, loadedAt: number | null) => {
-  const timeZone = loadedAt === null ? "UTC" : undefined;
-  const weekday = new Intl.DateTimeFormat("en", { weekday: "short", timeZone });
-  const dayNum = new Intl.DateTimeFormat("en", { day: "numeric", timeZone });
-  const start = loadedAt ?? REFERENCE_NOW;
-  return Array.from({ length: count }, (_, i) => {
-    const d = new Date(start + i * DAY);
-    return { offset: i, weekday: weekday.format(d), day: Number(dayNum.format(d)) };
-  });
-};
+// --- The visitor's "reduce motion" setting (false during prerender/hydration) ---
+const REDUCE = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(cb: () => void) {
+  const mq = window.matchMedia?.(REDUCE);
+  mq?.addEventListener("change", cb);
+  return () => mq?.removeEventListener("change", cb);
+}
+export const useReducedMotion = () =>
+  useSyncExternalStore(
+    subscribeMotion,
+    () => window.matchMedia?.(REDUCE).matches ?? false,
+    () => false,
+  );
