@@ -29,13 +29,6 @@ export const closeTheDistance = {
   when: "1 Mar 2028",
   stepsDone: 2,
   stepsTotal: 6,
-  next: "Compare job markets in Lisbon",
-  steps: [
-    { title: "Decide which city", done: true },
-    { title: "Check visa and residency paperwork", done: true },
-    { title: "Compare job markets in Lisbon", done: false },
-    { title: "Save the moving fund", done: false },
-  ],
 };
 
 export const tripFund = {
@@ -45,49 +38,8 @@ export const tripFund = {
   monthlyEach: 150,
 };
 
-export interface SampleTask {
-  id: string;
-  title: string;
-  meta: string;
-  who: Who;
-  done: boolean;
-}
-export const sampleTasks: SampleTask[] = [
-  { id: "t1", title: "Check in for the flight", meta: "Thu · Lisbon", who: "owner", done: false },
-  { id: "t2", title: "Send the flat address", meta: "Today", who: "partner", done: false },
-  { id: "t3", title: "Book the airport transfer", meta: "Today · Lisbon", who: "partner", done: true },
-  { id: "t4", title: "Renew passport", meta: "This week", who: "owner", done: false },
-];
-
-// Days from today -> what's on (drives the dots in the two-week strip).
-export type AgendaKind = "event" | "task" | "goal";
-export const agenda: Record<number, AgendaKind[]> = {
-  0: ["event"],
-  3: ["task"],
-  5: ["event", "task"],
-  7: ["event"],
-  10: ["task"],
-  12: ["goal"],
-};
-
-// A few calendar entries, as the app's agenda lists them.
-export const sampleEvents = [
-  { when: "Sun · 20:00", title: "Weekly video call", kind: "Date" },
-  { when: "Wed · 21:00", title: "Movie night, on video", kind: "Date" },
-  { when: "Fri 2 Apr", title: "Flight to Lisbon", kind: "Travel" },
-];
-
-export const budget = [
-  { label: "Flights and trains", spent: 310, planned: 400, color: "var(--viz-1)" },
-  { label: "Date nights", spent: 95, planned: 180, color: "var(--viz-2)" },
-  { label: "Savings · Lisbon trip fund", spent: 900, planned: 1500, color: "var(--viz-3)" },
-];
-
 // The four check-in questions and hints are the app's own (SpaceDialogs.tsx);
 // the answers are made up.
-export const moods = ["Great", "Good", "Okay", "Tough"] as const;
-export type Mood = (typeof moods)[number];
-
 export const checkInSteps = [
   {
     q: "How did this week feel?",
@@ -116,12 +68,3 @@ export const checkInSteps = [
     answers: { owner: "A movie night on video, Wednesday.", partner: "Plan day one in Lisbon." },
   },
 ] as const;
-
-export const marqueeItems = [
-  "The next reunion",
-  "Closing the distance",
-  "The flight fund",
-  "Sunday video calls",
-  "Same city, someday",
-  "Our first flat",
-];

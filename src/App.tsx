@@ -1,9 +1,7 @@
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import Problem from "./components/Problem";
-import Demo from "./components/Demo";
-import Features from "./components/Features";
-import OurSpace from "./components/OurSpace";
+import Departures from "./components/Departures";
+import Checkins from "./components/Checkins";
 import HowItWorks from "./components/HowItWorks";
 import Pricing from "./components/Pricing";
 import Founder from "./components/Founder";
@@ -11,10 +9,10 @@ import Faq from "./components/Faq";
 import FinalCta from "./components/FinalCta";
 import StickyCta from "./components/StickyCta";
 
-// The page is dark at both ends (hero, final call to action) with a light
-// "sheet" in between. Each part sets its own theme class; see index.css.
-// Order follows the visitor's questions: what is it, do they get us, how does
-// it work, what's in it, why now, who's behind it, what about..., join.
+// The landing page. Dark at both ends (the boarding-pass hero, the closing
+// form) with a light "sheet" in between; each part sets its own theme class.
+// Order follows the visitor's questions: what is it, what's inside, how does it
+// feel, how do we start, why now, who's behind it, what about..., join.
 export default function App() {
   return (
     <div className="page theme-dark" id="top">
@@ -25,10 +23,8 @@ export default function App() {
       <main>
         <Hero />
         <div className="sheet theme-light">
-          <Problem />
-          <Demo />
-          <Features />
-          <OurSpace />
+          <Departures />
+          <Checkins />
           <HowItWorks />
           <Pricing />
           <Founder />

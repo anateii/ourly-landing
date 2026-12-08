@@ -27,14 +27,17 @@ an old price or an inconsistent offer appears anywhere.
 1. **Database:** run `db/waitlist.sql` once against your Neon database and set
    `DATABASE_URL` in Vercel → Settings → Environment Variables. Without it the
    form shows an error (503), never a false "You're on the list".
-2. **Privacy notice:** fill in every `[BRACKETED]` item in `public/privacy.html`,
-   then remove its `noindex` and add `/privacy` to `public/sitemap.xml`.
+2. **Legal pages:** resolve every highlighted `[...]` note (`<Todo>`) in
+   `src/legal/` (retention periods, the app's cookie inventory, which service
+   sends invitations, what "lifetime" means). They are visible on the live pages.
 3. **Analytics:** turn on Web Analytics in the Vercel project. Funnel events
    (`helpers/analytics.ts`) need a plan with custom events; page views work on any plan.
 4. **Password gate:** delete `middleware.ts` when the page should be public.
 5. **Domains:** add both `ourlyapp.com` and `www.ourlyapp.com` to the project;
    `vercel.json` redirects www to the apex.
 6. **Founder:** set `FOUNDER_NAME` / `FOUNDER_PHOTO` in `components/Founder.tsx`.
+7. **Partita IVA:** if you open one, set `operator.vatNumber` in
+   `helpers/links.ts`; the footer then shows it, as Italian law requires.
 
 ## The offer
 
@@ -50,23 +53,31 @@ to the first 100 couples who accept and start their space.
 api/waitlist.ts           POST /api/waitlist (Vercel function, Neon)
 db/waitlist.sql           the waitlist table
 src/
-  App.tsx                 page order: hero, problem, demo, features, check-ins,
-                          how it works, founding offer, founder, FAQ, closing form
+  routes.tsx              every page: path, output file, title, description
+  main.tsx                picks the page for the URL and hydrates it
   entry-server.tsx        build-time render for the prerender
+  App.tsx                 the landing page: boarding-pass hero, departures
+                          board, check-ins postcard, steps, founding offer,
+                          founder, FAQ, closing form
+  legal/                  Privacy Policy, Cookie Policy, Terms, Contact
   helpers/
     offer.ts              prices and offer copy (single source)
+    features.ts           the departures board's features and example rows
     faq.ts                FAQ answers, checked against the app
-    waitlist.ts           form submit + shared "joined" state
-    analytics.ts          funnel events, no personal data
-    email.ts              validation shared by form and API
-    links.ts, sample.ts, time.ts
+    links.ts              section links, legal links, operator, emails
+    waitlist.ts, analytics.ts, email.ts, sample.ts, time.ts
   components/
     WaitlistForm.tsx      email form: loading, error, success, share with partner
-    JoinLink.tsx          in-page CTAs that jump to the closing form
-    StickyCta.tsx         phones only, between the two forms
-    Hero, Problem, Demo, Features (+ features/), OurSpace, HowItWorks,
-    Pricing (founding offer), Founder, Faq, FinalCta, Nav, AppPreview, Marquee
+    BoardingPass.tsx      the hero's boarding pass with a live countdown
+    Departures.tsx        "What's inside": feature tabs styled as a departures board
+    Footer.tsx            shared footer (landing and legal pages)
+    LegalLayout.tsx       shell for the legal pages
+    Hero, Checkins, HowItWorks, Pricing, Founder, Faq, FinalCta, Nav,
+    JoinLink, StickyCta
 ```
+
+Each route becomes its own HTML file (`dist/privacy.html` and so on), served at
+`/privacy` by `cleanUrls` in `vercel.json`. Unknown paths get a real 404.
 
 ## Content plan (not built yet)
 

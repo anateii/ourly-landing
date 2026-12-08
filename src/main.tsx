@@ -5,14 +5,15 @@ import { inject } from "@vercel/analytics";
 import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
-import App from "./App";
+import { routeFor } from "./routes";
 import "./index.css";
 import "./App.css";
 
 const root = document.getElementById("root")!;
+const Page = routeFor(location.pathname).component;
 const app = (
   <StrictMode>
-    <App />
+    <Page />
   </StrictMode>
 );
 
